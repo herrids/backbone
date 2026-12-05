@@ -1,0 +1,9 @@
+{
+  "name": "@site-backbone/studio",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@site-backbone/core": "0.1.0",
+    "@site-backbone/shop": "0.1.0"
+  }
+}

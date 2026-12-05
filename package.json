@@ -1,0 +1,22 @@
+{
+  "name": "site-backbone",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "tsc -b && vite apps/studio",
+    "build": "tsc -b && vite build apps/studio",
+    "check": "tsc -b",
+    "test": "tsc -b && node --test"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}
