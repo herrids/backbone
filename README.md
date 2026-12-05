@@ -49,22 +49,22 @@ Die Importvorlage bildet das Inhaltsmodell auf frei kombinierbare Bausteine ab. 
 
 ## Shop zuschalten
 
-`integrations/mappl-commerce` enthält den übernommenen Mapplwein-Shop aus Revision `a8520a4`. Der Next.js-Dienst umfasst Produkt-/Varianteneditor, Bestand, Warenkorb, Stripe Checkout und Webhooks, Bestellverwaltung, Erstattungen und Fördermitgliedschaften. Der Checkout benötigt die in der [Shop-Dokumentation](integrations/mappl-commerce/README.md) beschriebenen Anschlüsse und Freigaben.
+`integrations/commerce` enthält das eigenständige Commerce-Modul mit neutraler Standardoberfläche. Der Next.js-Dienst umfasst Produkt-/Varianteneditor, Bestand, Warenkorb, Stripe Checkout und Webhooks, Bestellverwaltung, Erstattungen und Fördermitgliedschaften. Der Checkout benötigt die in der [Shop-Dokumentation](integrations/commerce/README.md) beschriebenen Anschlüsse und Freigaben.
 
-1. Den Shop als getrennten Next.js-Dienst betreiben oder die hinzugefügte Route `src/app/api/catalog/route.ts` in einen vorhandenen Mapplwein-Stand übernehmen. Für jedes neue Shop-Projekt eine eigene Datenbank und eigene Einstellungen verwenden.
+1. Den Shop als getrennten Next.js-Dienst betreiben oder einen vorhandenen Shop anbinden, der den Katalog über `/api/catalog` bereitstellt. Für jedes neue Shop-Projekt eine eigene Datenbank und eigene Einstellungen verwenden.
 2. In der Website-Redaktion unter **Website → Module** den Shop einschalten und seine HTTPS-Adresse eintragen. Im Studio führen **Shop-Verwaltung öffnen** und die Produktlinks zum verbundenen Shop.
 3. **Produktraster** oder **Einzelprodukt** einsetzen. Für ein Einzelprodukt kann ein Produkt-Slug aus dem Katalog angegeben werden. Die Bausteine laden Preise, Verfügbarkeit und Produktlinks aus dem veröffentlichten Katalog. Checkout und Zahlstatus bleiben beim Shop. Fördermitgliedschaften bleiben Produkttypen im selben Katalog, ihr Aufnahmeverfahren bleibt im Shop verwaltet.
-4. Shop-Branding und Rechtstexte im Shop-Dienst für den jeweiligen Einsatz einrichten. Die mitgelieferten Mapplwein-Vorlagen und Beispielangebote dienen als Ausgangspunkt.
+4. Shop-Branding und Rechtstexte im Shop-Dienst für den jeweiligen Einsatz einrichten. Die Demo enthält neutrale Beispielangebote. Betreiberangaben und Rechtstexte werden pro Installation gepflegt.
 
 Für eine Shop-Website sind kein Prisma oder Stripe im Builder-Frontend erforderlich. Eine Website ohne Shop-Modul blendet Shop-Bausteine auch nach dem Export oder der Veröffentlichung aus.
 
 ### Shop separat prüfen
 
 ```sh
-npm --prefix integrations/mappl-commerce ci
-npm --prefix integrations/mappl-commerce run test
-npm --prefix integrations/mappl-commerce run typecheck
-npm --prefix integrations/mappl-commerce run build
+npm --prefix integrations/commerce ci
+npm --prefix integrations/commerce run test
+npm --prefix integrations/commerce run typecheck
+npm --prefix integrations/commerce run build
 ```
 
 Mit isoliertem PostgreSQL können die Integrationstests des Shop-Dienstes ausgeführt werden. Stripe-Testschlüssel und ein Test-Webhook sind für einen echten Testkauf erforderlich.
@@ -73,6 +73,6 @@ Mit isoliertem PostgreSQL können die Integrationstests des Shop-Dienstes ausgef
 
 - `@site-backbone/core` enthält die Design-Tokens und Schnittstellen zur Aktivierung von Modulen.
 - `@site-backbone/builder` enthält das validierte Projektmodell, den HTML-Renderer, das Katalog-Frontend und den Beyond-the-Pose-Importer. Der Renderer läuft sowohl im Studio als auch im Node-Host.
-- `@site-backbone/shop` definiert die generische Katalogschnittstelle. Die konkrete, transaktionale Mapplwein-Implementierung liegt in `integrations/mappl-commerce`.
+- `@site-backbone/shop` definiert die generische Katalogschnittstelle. Die transaktionale Commerce-Implementierung liegt in `integrations/commerce`.
 
 Bestehende Websites können aus demselben Entwurf HTML exportieren, die Backbone-Hostanwendung als Website betreiben oder das Renderer-Paket in ihren eigenen Build einbinden. Updates laufen über neue Versionen dieses Repositories und einen neuen Build der jeweiligen Integration.

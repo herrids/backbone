@@ -1,0 +1,245 @@
+{
+  "content": {
+    "page:home": {
+      "eyebrow": [
+        "7747e0bdb8da06f1e836610ab639950a31a56f8c888c2998a0931250a98b7a5f",
+        "04dd08db8d0adf53d0677a0eaf9b3fa89f8b65ef251b112795d3d37b7d4db099"
+      ],
+      "title": [
+        "afda9786503de3a71e56b1c1f40a724ff490bfa7c2c45d71fa62fb37e1a53859",
+        "1b1edd5e7a37c6bb8921d9e1d61f50b8aae0a4b9320562c793b96b8b0eb21f3e"
+      ],
+      "accent": [
+        "dcc9e5059cf6f7fe9b716cb19d127c00736030f5468c1481ff91f325ec191ab9",
+        "7fd29461e46e1754c7dfd82caa243a90d0d762c62aa2cc6bc456b03700a7fc51"
+      ],
+      "intro": [
+        "cf21d98e0ed7c6834bf0280f68e3e9c14c9c1f8db2064be665fe80c06d8454cb",
+        "9560877b1db77643fae593135b9581778ced4f11a4d8cafbf2351e66680d6466"
+      ],
+      "image": [
+        "ab7b541472f3cc68bbc2e979e7d740929484eedb569f2230325713d448d75626"
+      ],
+      "sectionTitle": [
+        "2e73b3cf4d0b89af0acfc70262abd9ed8027a740f57dce18a4e2a4460eae4e24",
+        "629fd4957433b51a280bf844ddb3b9891fd50c837c4e90d61ec1e32b093b3ca1"
+      ],
+      "body": [
+        "8c2814190450aca56d2d88aa4f6cab40a5e54fb20f1070ffe9badb2c722708c0",
+        "a1b48c997b5f48ce9144a0c4d13731a30d78173cba2d9a00ec924221520e82a8"
+      ],
+      "values": [
+        "86a3273f4471042fa734bc483a54663c278682ed2794be62caa1b752cd1b7867",
+        "d6f1bb5d4d14db4047691e351c78adecc6f68a223a763a463ac89d2d7872a88f"
+      ],
+      "benefits": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "faq": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "gallery": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    },
+    "page:about": {
+      "eyebrow": [
+        "f1dc8ca40fceb8599c51c6f8c8de520c40d4ce58bbcae8f9731685f82184bc6e",
+        "72b35ea7a106006af1d8651d4e158ca9c9e8511d401e180bc71807ef7fe6aaeb"
+      ],
+      "title": [
+        "1a8eab8acecef1a4b83f1429fa6411202093378e18e3400a43955ed447d2b6d8",
+        "66bc9b32a88de60be0ac43206656af10efb18ca1237256ddfe590cac8c7a5862"
+      ],
+      "accent": [
+        "ee9d41adac656a7a6005e9e7e65abbbc97f1bd0094068b7d471d984ddfbcb74c",
+        "37dc5afc5c473cd18071496ce9373920702590932d07a506f4173a980f33b9ec"
+      ],
+      "intro": [
+        "7b9c8eb10626c279b2fe83fbbdee7430e59ad2fa0142427609a176ad0bccf8a5",
+        "ac0d17d99706fd32065dea32e512d0d26111c73bc705b168e8f309dc474a3cff"
+      ],
+      "image": [
+        "ab7b541472f3cc68bbc2e979e7d740929484eedb569f2230325713d448d75626"
+      ],
+      "sectionTitle": [
+        "7445f3b92b015f8c81148d0b8a0bbc84089a2d0813107a640d31d79a4a32ccba",
+        "d901be95888c0207dfc3ceadb0b75390671764a3f4a2742ed126d988081863f0"
+      ],
+      "body": [
+        "40bc1bffc8b375848c97bf2582dabecf6efc807a10b47abb96385b040f200538",
+        "860a72e7e55490e67d3fdb8fdb34a3c6a87728f72a298c0494b84549a4c7e777"
+      ],
+      "values": [
+        "0cb6603f8ab9fa58b8992893cd5ca1c4e63574f68da7c5eb162d492bea39c25d",
+        "a34071230e6533cfbdaba72affa467492f7bc9229db26409d01a5fd13911493e"
+      ],
+      "benefits": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "faq": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "gallery": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    },
+    "page:membership": {
+      "eyebrow": [
+        "04dd08db8d0adf53d0677a0eaf9b3fa89f8b65ef251b112795d3d37b7d4db099",
+        "5f5a78e91c14ec411ea4cfa9d9a5d85ddac5371468a22b7d7ad6e49f7319ff18"
+      ],
+      "title": [
+        "57a93eefa6133a414f6ea9821f31b565489dc9a1fbfcae31f10ef81da8a280c2"
+      ],
+      "accent": [
+        "41cdf859b39e63b152ed6626e28833ac70b4011b348598406c0a187c658b328a"
+      ],
+      "intro": [
+        "64b25142b11e4888be444008ff559b79e04d8ef35eca70d65107d2338e2cb47f",
+        "936572084beeb941a383330f309b1137ad551101dd94a50b3f5516e43fad28b9"
+      ],
+      "image": [
+        "ab7b541472f3cc68bbc2e979e7d740929484eedb569f2230325713d448d75626"
+      ],
+      "sectionTitle": [
+        "e9e3447b0266a717b0214013b8ac1e129225c1d82a54309a339faf4dc1266468",
+        "3c0d7c2801dffc05953f91bc51cccce356745b41c06cfb0efacce2975ee99076"
+      ],
+      "body": [
+        "21dedfff99121a452d98a9859267278f330152627f3c2b3fe351205fad6d1ab4",
+        "0a7290b2f26346dd8ff1becebc69dcf3636bc3cefd8cb364e9c463e1d2bf46ef"
+      ],
+      "values": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "benefits": [
+        "457188d0e62cd6543929efa827121543750ed283aad19a394603e6d96fde67e2",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ],
+      "faq": [
+        "c6b31a1fefe75b4fec5aa6295c6877857c27c27a79d10c8c91ac174ace8d1966",
+        "71f73a6e830723fc8112859a7c1259ba58562c3f0488627de6710a005299ed8c"
+      ],
+      "gallery": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    },
+    "settings": {
+      "contactEmail": [
+        "70a3266681b151a90df15cfabc7a2934188e70d4c3e4b6a543b49fe96c47b511",
+        "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+      ],
+      "operatorName": [
+        "f1dc8ca40fceb8599c51c6f8c8de520c40d4ce58bbcae8f9731685f82184bc6e",
+        "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+      ],
+      "operatorAddress": [
+        "5b2d80c6e484dddb3ca895ae0357bab18cc420230623bce22bb44bb7c7240db6",
+        "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+      ]
+    },
+    "legal:impressum": {
+      "body": [
+        "1432e166a0d792731da8378c261c2ba5462f528c583d779e073bec25fce88e0e"
+      ]
+    }
+  },
+  "products": {
+    "demo-shirt": {
+      "name": [
+        "3b2e5f74cee0c19dfa3ff25468318e01f0c4ee7495a59dda8d02c9a673cf97ae"
+      ],
+      "category": [
+        "dd3b3c3ddc83a46eb1903f8322732de4eaf4f318214b5e047d0bd19d550cae41"
+      ],
+      "description": [
+        "efa1abb5f919b6779a7cd29cc1874be409eef8cb4db21e320cb137315027fb4d",
+        "fda1c036c8ee4bee0aee161ad0f958bdc87e9b3583ecbcb498a37211a627814f"
+      ],
+      "imageUrls": [
+        "8b1260e32e460db535892231f754e2c60709aae0b740904e855593b2407c1dd2"
+      ],
+      "imageAlt": [
+        "58f34f8292440add527424e9ec77f9a9090c1241b0d0e3e2b8b81644becb41b1"
+      ],
+      "benefits": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    },
+    "demo-tote": {
+      "name": [
+        "279bbc05083efef716b1a8c10281a0156f8807c1f0e75ab39435870f2c9aaceb"
+      ],
+      "category": [
+        "26b2db2542420d02fc161ba5ee5765ca831ccf85992e6b5a600da550787b3541"
+      ],
+      "description": [
+        "ec6656aafc1b968d081bfcb4e028344e5336725da7686bfc3ad27a10de41b0ac",
+        "1aa8c7297f2e5a4da8d36765d1ff976bd1da2168c783bfcf78bf0e14be57d6b2"
+      ],
+      "imageUrls": [
+        "bae99c64f65d2466af67470083e1674461e57e1d3408d72717e86ea549743b97"
+      ],
+      "imageAlt": [
+        "9c36c1b95f27459bc4e130346b75f0e1523ae632f8afa7cb0091c671cceef429"
+      ],
+      "benefits": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    },
+    "demo-cap": {
+      "name": [
+        "7f484026965175da4d358b2e225ff50a32b6f83ed2c005c19c10a9f0a6ae599c"
+      ],
+      "category": [
+        "bcb9e7f60f14ba0c51acab1b91d4673d1f2f339836873fc5e84d72013864e1f2"
+      ],
+      "description": [
+        "8b0aabbdd33e02fe60f1f6b447b7f08f3c81bfa07a43e9815075fd4d5956e5ca",
+        "cd8b844eb37c7db9fd629792c58d4d1a281f811f01faf2deab413de86fdb6f0f"
+      ],
+      "imageUrls": [
+        "92a4b24a83823f56845f5d9a2ce5407f1596a3e5f458d14a888004ced568f668"
+      ],
+      "imageAlt": [
+        "29a45c8ed249f8aaf6a08c7b6173fd8a062e2234dd8d4522cb23664b5be77a0a",
+        "ac1aaf6776365a3c28f439368a814d15dbc84f7492b1103890b8c962eddbdb7a"
+      ],
+      "benefits": [
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    },
+    "demo-membership": {
+      "name": [
+        "64e04aee522966d98defd90ec91c0423475e6b457ea95ca8c842b5d24817f6a1",
+        "a315d0e18c4b3518c059e0a727a0f922634b9f972931313990926b5dc1208220"
+      ],
+      "category": [
+        "f1dc8ca40fceb8599c51c6f8c8de520c40d4ce58bbcae8f9731685f82184bc6e",
+        "9917f8387661ba23da1b9e32b218c383a0b0f5020c3db5010e003aeb4f1d5149"
+      ],
+      "description": [
+        "8a0d56c9ad7b61006939ef49d743daac1ca8ef7d9fe815213f71a57f833da847",
+        "f42978f41ff6ba1e90552fcb53892babfd9c46ce0696fe785a5fd1f68dea6482"
+      ],
+      "imageUrls": [
+        "99c1613965d8068f019633c43b1fb2fd464862a6d0fd13fffd3409dd4230e580"
+      ],
+      "imageAlt": [
+        "e385a8c6b687ebdec7cc7445517efcd86e124fe2a3ea1d91b09f8eaa3a31ba4e"
+      ],
+      "benefits": [
+        "457188d0e62cd6543929efa827121543750ed283aad19a394603e6d96fde67e2",
+        "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      ]
+    }
+  },
+  "variants": {
+    "demo-membership-0": {
+      "name": [
+        "04dd08db8d0adf53d0677a0eaf9b3fa89f8b65ef251b112795d3d37b7d4db099"
+      ]
+    }
+  }
+}
