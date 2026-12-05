@@ -1,8 +1,17 @@
 {
   "files": [],
   "references": [
-    { "path": "./packages/core" },
-    { "path": "./packages/shop" },
-    { "path": "./apps/studio" }
+    {
+      "path": "./packages/core"
+    },
+    {
+      "path": "./packages/shop"
+    },
+    {
+      "path": "./apps/studio"
+    },
+    {
+      "path": "./packages/builder"
+    }
   ]
 }

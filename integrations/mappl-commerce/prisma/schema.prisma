@@ -1,0 +1,303 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProductKind {
+  PHYSICAL
+  DIGITAL
+  MEMBERSHIP
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum PaymentState {
+  PENDING
+  PAID
+  FAILED
+  EXPIRED
+  PARTIALLY_REFUNDED
+  REFUNDED
+}
+
+enum FulfillmentState {
+  OPEN
+  SHIPPED
+  COLLECTED
+  CANCELLED
+  NOT_REQUIRED
+}
+
+enum AdmissionState {
+  APPLIED
+  APPROVED
+  REJECTED
+  ENDED
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          String    @default("admin")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  @@index([identifier])
+}
+
+model RateLimit {
+  id          String @id @default(cuid())
+  key         String @unique
+  count       Int    @default(0)
+  lastRequest BigInt
+}
+
+model Product {
+  id                    String        @id @default(cuid())
+  slug                  String        @unique
+  name                  String
+  category              String        @default("")
+  description           String
+  kind                  ProductKind   @default(PHYSICAL)
+  status                ProductStatus @default(DRAFT)
+  price                 Int
+  imageUrls             String[]
+  imageAlt              String        @default("")
+  tone                  String        @default("cream")
+  featured              Boolean       @default(false)
+  demo                  Boolean       @default(false)
+  trackStock            Boolean       @default(true)
+  lowStockThreshold     Int           @default(5)
+  taxRateBps            Int?
+  taxLabel              String        @default("")
+  shippingInfo          String        @default("")
+  containsAlcohol       Boolean       @default(false)
+  minimumAge            Int?
+  volumeMl              Int?
+  abv                   String        @default("")
+  legalProductInfo      String        @default("")
+  recurring             Boolean       @default(false)
+  interval              String        @default("year")
+  intervalCount         Int           @default(1)
+  termMonths            Int?
+  membershipTerms       String        @default("")
+  renewalInfo           String        @default("")
+  cancellationInfo      String        @default("")
+  benefits              String[]
+  requiredFields        String[]
+  admissionPolicy       String        @default("manual")
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  variants              Variant[]
+  orderItems            OrderItem[]
+  memberships           Membership[]
+}
+
+model Variant {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  name      String
+  sku       String  @unique
+  price     Int?
+  stock     Int     @default(0)
+  reserved  Int     @default(0)
+  active    Boolean @default(true)
+  items     OrderItem[]
+  @@index([productId])
+}
+
+model Order {
+  id                    String           @id @default(cuid())
+  number                String           @unique
+  checkoutKey           String           @unique
+  requestHash           String
+  email                 String
+  name                  String
+  phone                 String           @default("")
+  billingAddress        Json
+  shippingAddress       Json?
+  deliveryMethod        String
+  payment               PaymentState     @default(PENDING)
+  fulfillment           FulfillmentState @default(OPEN)
+  subtotal              Int
+  shipping              Int
+  total                 Int
+  tax                   Int
+  refunded              Int              @default(0)
+  stripeSessionId       String?          @unique
+  stripePaymentIntentId String?          @unique
+  stripeCustomerId      String?
+  stripeParams          Json
+  checkoutExpiresAt     DateTime
+  paidAt                DateTime?
+  shippedAt             DateTime?
+  trackingCarrier       String           @default("")
+  trackingNumber        String           @default("")
+  trackingUrl           String           @default("")
+  termsSnapshot         Json
+  consentAt             DateTime
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+  items                 OrderItem[]
+  membership            Membership?
+  @@index([payment, createdAt])
+}
+
+model OrderItem {
+  id          String   @id @default(cuid())
+  orderId     String
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id])
+  variantId   String
+  variant     Variant  @relation(fields: [variantId], references: [id])
+  name        String
+  variantName String
+  kind        ProductKind
+  quantity    Int
+  unitPrice   Int
+  taxRateBps  Int
+  taxLabel    String
+  image       String
+  trackStock  Boolean
+  @@index([orderId])
+}
+
+model Membership {
+  id                   String         @id @default(cuid())
+  orderId              String         @unique
+  order                Order          @relation(fields: [orderId], references: [id])
+  productId            String
+  product              Product        @relation(fields: [productId], references: [id])
+  name                 String
+  email                String
+  phone                String         @default("")
+  birthDate            String         @default("")
+  admission            AdmissionState @default(APPLIED)
+  billingStatus        String         @default("PENDING")
+  contribution         Int
+  recurring            Boolean
+  interval             String
+  intervalCount        Int
+  termMonths           Int?
+  terms                String
+  renewalInfo          String
+  cancellationInfo     String
+  admissionPolicy      String
+  stripeSubscriptionId String?        @unique
+  stripeCustomerId     String?
+  periodStart          DateTime?
+  periodEnd            DateTime?
+  cancelAtPeriodEnd    Boolean        @default(false)
+  cancellationRequestedAt DateTime?
+  approvedAt           DateTime?
+  endedAt              DateTime?
+  notes                String         @default("")
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  invoices             ContributionPayment[]
+  @@index([admission, createdAt])
+}
+
+model ContributionPayment {
+  id              String     @id @default(cuid())
+  membershipId    String
+  membership      Membership @relation(fields: [membershipId], references: [id])
+  stripeInvoiceId String     @unique
+  stripePaymentIntentId String? @unique
+  isInitial       Boolean    @default(false)
+  refunded        Int        @default(0)
+  amount          Int
+  status          String
+  periodStart     DateTime?
+  periodEnd       DateTime?
+  paidAt          DateTime?
+  createdAt       DateTime   @default(now())
+}
+
+model Content {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+model StripeEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+}
+
+model OutboxEmail {
+  id          String    @id @default(cuid())
+  key         String    @unique
+  recipient   String
+  subject     String
+  text        String
+  attempts    Int       @default(0)
+  lockedUntil DateTime?
+  sentAt      DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String
+  action    String
+  entityId  String
+  createdAt DateTime @default(now())
+  @@index([entityId])
+}

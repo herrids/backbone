@@ -3,7 +3,16 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@site-backbone/builder": "^0.2.0",
     "@site-backbone/core": "0.1.0",
-    "@site-backbone/shop": "0.1.0"
+    "@site-backbone/shop": "0.1.0",
+    "fflate": "^0.8.3",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0"
   }
 }

@@ -1,43 +1,78 @@
 # Site Backbone
 
-Gemeinsame Basis für mehrere Websites. Das Studio dient zum Ausprobieren von Designsystemen, Seiteneinstellungen und optionalen Modulen. Der erste Stand läuft lokal und nutzt zwei Beispielwebsites.
+Ein wiederverwendbarer Website-Builder mit visueller Redaktion, Designsystemen, eigener Veröffentlichung und optionalem Shop. Die Redaktion arbeitet mit einem Entwurf und einem separat gespeicherten öffentlichen Stand.
 
-## Starten
+## Studio starten
 
-Node.js ab 22.12 und npm verwenden.
+Node.js ab 22.12 und npm installieren.
 
 ```sh
 npm ci
 npm run dev
-npm run test
+npm test
 npm run build
 ```
 
-## Designsysteme und Websites
+- **Seiten** verwaltet Navigation, Footer-Links, Seitenadressen, Meta-Beschreibung und die Abschnitte einer Seite. Abschnitte lassen sich verschieben, duplizieren, ausblenden und wiederherstellen.
+- **Blöcke** enthält Hero, Text, Bild und Text, Video, Leistungen, Galerie, Zitat, FAQ, Aufruf, Kontakt, Newsletter, Termine, Produktraster und Einzelprodukt.
+- **Medien** nimmt Bilder und Videos auf. Alternativtext, Einpassung und Bildausschnitt sind separat einstellbar. Ein Doppelklick auf Überschrift oder Text im Canvas öffnet die direkte Bearbeitung. Das bestehende Beyond-the-Pose-Format für Fettdruck und Kursivschrift bleibt beim Rendern erhalten.
+- **Design** verwaltet Farben, Schriftfamilien, Radien und Abstände. Ein System kann mehreren Websites zugewiesen werden. Webfonts müssen auf der Zielwebsite eingebunden sein.
+- **Projekt** exportiert eine editierbare Sicherung mit Websites, Medien und Designsystemen. Die JSON-Datei kann in einem anderen Studio wieder geöffnet werden.
 
-1. Im Studio unter **Designsystem** auf **Neu** klicken und aus dem gewählten System eine eigene Variante anlegen.
-2. Farben, Schriftfamilien, Abstände und Radien bearbeiten. Die Vorschau zeigt Änderungen sofort. **Speichern** übernimmt sie für alle Websites mit diesem Designsystem.
-3. In der Kopfzeile eine Website wählen oder anlegen und das gewünschte System über **Website zuweisen** übernehmen.
-4. Über **Website-Konfiguration exportieren** die zugewiesenen Tokens, Beispielinhalte und aktivierten Module als JSON speichern.
+Im statischen Studio speichert IndexedDB Entwürfe im Browser. **Website exportieren** erzeugt ein ZIP mit allen sichtbaren Seiten, Styles und verwendeten lokalen Medien. Entpacke die Dateien in das Veröffentlichungsverzeichnis eines statischen Hosts mit Unterstützung für Verzeichnis-Indizes. Verlinkte HTTPS-Medien bleiben externe Referenzen. In diesem Modus entspricht **Exportierter Stand** genau dem zuletzt erzeugten ZIP.
 
-Das Studio speichert Einstellungen im Browser. Der Export eignet sich als Ausgangspunkt für die Integration in eine Website. Schriften werden über ihren CSS-Familiennamen referenziert. Die Website lädt ihre benötigten Webfonts selbst.
+## Mit eigener Redaktion und Live-Veröffentlichung betreiben
 
-## Einbindung in eine Website
+Nach `npm run build` startet `npm run serve` die Node-Anwendung in `apps/host`. Sie nutzt ein persistentes lokales Volume in einer einzelnen Serverinstanz.
 
-- `@site-backbone/core` enthält Typen für Website-Konfiguration, Inhalte und Designsysteme. `resolveDesignSystem(site, systems)` löst die Zuweisung auf. `designVariables(system)` liefert CSS Custom Properties wie `--site-accent` und `--site-font-heading`. Auf das Wurzelelement des jeweiligen Website-Layouts anwenden und in den eigenen Komponenten verwenden. Für unterschiedliche Layouts bleiben die Templates im jeweiligen Projekt.
-- `@site-backbone/shop` definiert die Anbindung eines Katalogs und Produkttypen für physische Ware, Abos und Fördermitgliedschaften. Eine Shop-Website registriert den Adapter für ihren veröffentlichten Katalog und aktiviert `modules.shop`. Die vorhandenen Dienste der Website verantworten Preisberechnung, Checkout, Bestand und Bestellverwaltung. Bei Vereinsmitgliedschaften verwaltet deren Backend den Aufnahme- und Zahlungsstatus eigenständig.
-- `apps/studio` nutzt beide Pakete mit lokalem Speicher und einem Beispielkatalog. Für den Einsatz in einer bestehenden Redaktion sind deren Login-, Inhalts- und Shop-Anbindungen die nächsten Integrationsschritte.
+| Variable | Funktion |
+| --- | --- |
+| `BACKBONE_ADMIN_USER` | Redaktions-Benutzername. Voreinstellung `admin`. |
+| `BACKBONE_ADMIN_PASSWORD` | Eigenes starkes Passwort mit mindestens 16 Zeichen. Als Deployment-Secret setzen. |
+| `BACKBONE_PUBLIC_ORIGIN` | Exakte öffentliche HTTPS-Origin des Servers ohne Pfad. Lokal standardmäßig `http://localhost:3000`. |
+| `BACKBONE_DATA_FILE` | Pfad zur Entwurfs- und Veröffentlichungsdatei auf dem persistenten Volume. Standard `backbone-data/workspace.json`. |
+| `BACKBONE_SITE_ID` | Optionale ID der Website auf der Root-Adresse. Weitere Websites sind unter `/_backbone/sites/<id>/` erreichbar. |
+| `PORT`, `HOST` | Listener des Node-Servers. Standard `3000`, `127.0.0.1`. |
 
-Beispiel für einen serverseitigen Einstiegspunkt in einer Shop-Website:
+Öffentlich hinter einem HTTPS-Proxy betreiben. Der Redaktionszugang liegt unter `/_backbone/studio/`. Die statische Vorschau von ChatGPT Sites nutzt den Browser-Speicher. Für gemeinsame Entwürfe und die Schaltfläche **Veröffentlichen** ist der Node-Betrieb erforderlich. Die öffentliche Website liest nur den veröffentlichten Stand. Die Redaktion lehnt konkurrierende Schreibvorgänge mit alter Revision ab. Volumensicherung und JSON-Export schützen die redaktionellen Daten bei einem Hostwechsel.
 
-```ts
-import { designVariables, enabledModules, resolveDesignSystem } from "@site-backbone/core";
-import { shopModule } from "@site-backbone/shop";
-import type { ShopBackend } from "@site-backbone/shop";
+Kontakt- und Newsletterblöcke akzeptieren einen HTTPS-Formular-Endpunkt. Kontakt kann auch per `mailto:` verlinkt werden. Der jeweilige Dienst übernimmt Versand, Datenschutz und gegebenenfalls Double-Opt-in.
 
-const theme = designVariables(resolveDesignSystem(siteConfig, designSystems));
-const backend: ShopBackend = { listPublishedProducts: loadPublishedProducts };
-const [shop] = enabledModules(siteConfig, [shopModule(backend)]);
+## Beyond the Pose übernehmen
+
+1. Im vorhandenen Beyond-the-Pose-Editor eine Redaktionssicherung exportieren.
+2. Im Backbone-Studio **Projekt → Beyond-the-Pose-Sicherung importieren** wählen. Die bestehende HTTPS-Adresse angeben, wenn die Sicherung relative Medienpfade enthält.
+3. Der Import erstellt eine neue editierbare Website. Er ordnet Texte, Galerien, Bilddarstellung, FAQs und Rechtstexte Bausteinen zu. Die bestehende Terminberechnung überführt aktive Kursserien samt Terminverschiebungen der kommenden 90 Tage in editierbare Einträge.
+4. Texte, Medienreferenzen, historische Links, Layout und dynamische Buchungs-/Newsletterfunktionen gegen die bestehende Website abgleichen. Bereits vorhandene Formulardienste über ihre jeweiligen Endpunkte anbinden. Vor dem Domainwechsel aus dem neuen Builder auf einer Vorschau-Domain veröffentlichen.
+
+Die Importvorlage bildet das Inhaltsmodell auf frei kombinierbare Bausteine ab. Einzelne projektspezifische React-Komponenten, die ursprüngliche Seitenanordnung und dynamische Buchungsabläufe brauchen bei einer vollständigen Migration ihre eigene Anpassung. Rich-Text-Grammatik und Kursreihenlogik stammen aus Beyond the Pose, Ausgangsrevision `ee22979`.
+
+## Shop zuschalten
+
+`integrations/mappl-commerce` enthält den übernommenen Mapplwein-Shop aus Revision `a8520a4`. Der Next.js-Dienst umfasst Produkt-/Varianteneditor, Bestand, Warenkorb, Stripe Checkout und Webhooks, Bestellverwaltung, Erstattungen und Fördermitgliedschaften. Der Checkout benötigt die in der [Shop-Dokumentation](integrations/mappl-commerce/README.md) beschriebenen Anschlüsse und Freigaben.
+
+1. Den Shop als getrennten Next.js-Dienst betreiben oder die hinzugefügte Route `src/app/api/catalog/route.ts` in einen vorhandenen Mapplwein-Stand übernehmen. Für jedes neue Shop-Projekt eine eigene Datenbank und eigene Einstellungen verwenden.
+2. In der Website-Redaktion unter **Website → Module** den Shop einschalten und seine HTTPS-Adresse eintragen. Im Studio führen **Shop-Verwaltung öffnen** und die Produktlinks zum verbundenen Shop.
+3. **Produktraster** oder **Einzelprodukt** einsetzen. Für ein Einzelprodukt kann ein Produkt-Slug aus dem Katalog angegeben werden. Die Bausteine laden Preise, Verfügbarkeit und Produktlinks aus dem veröffentlichten Katalog. Checkout und Zahlstatus bleiben beim Shop. Fördermitgliedschaften bleiben Produkttypen im selben Katalog, ihr Aufnahmeverfahren bleibt im Shop verwaltet.
+4. Shop-Branding und Rechtstexte im Shop-Dienst für den jeweiligen Einsatz einrichten. Die mitgelieferten Mapplwein-Vorlagen und Beispielangebote dienen als Ausgangspunkt.
+
+Für eine Shop-Website sind kein Prisma oder Stripe im Builder-Frontend erforderlich. Eine Website ohne Shop-Modul blendet Shop-Bausteine auch nach dem Export oder der Veröffentlichung aus.
+
+### Shop separat prüfen
+
+```sh
+npm --prefix integrations/mappl-commerce ci
+npm --prefix integrations/mappl-commerce run test
+npm --prefix integrations/mappl-commerce run typecheck
+npm --prefix integrations/mappl-commerce run build
 ```
 
-Die Pakete liefern JavaScript und TypeScript-Deklarationen aus `dist`. Für externe Integrationen können getaggte Versionen über ein privates Paketregister verteilt werden. Ein späterer Update-Bereich in der Website-Verwaltung kann eine freigegebene Version auswählen und den Preview-Build des jeweiligen Website-Repositories anstoßen. Paketregister und Deployment-Automatisierung sind in diesem Stand noch offen.
+Mit isoliertem PostgreSQL können die Integrationstests des Shop-Dienstes ausgeführt werden. Stripe-Testschlüssel und ein Test-Webhook sind für einen echten Testkauf erforderlich.
+
+## Paketgrenzen
+
+- `@site-backbone/core` enthält die Design-Tokens und Schnittstellen zur Aktivierung von Modulen.
+- `@site-backbone/builder` enthält das validierte Projektmodell, den HTML-Renderer, das Katalog-Frontend und den Beyond-the-Pose-Importer. Der Renderer läuft sowohl im Studio als auch im Node-Host.
+- `@site-backbone/shop` definiert die generische Katalogschnittstelle. Die konkrete, transaktionale Mapplwein-Implementierung liegt in `integrations/mappl-commerce`.
+
+Bestehende Websites können aus demselben Entwurf HTML exportieren, die Backbone-Hostanwendung als Website betreiben oder das Renderer-Paket in ihren eigenen Build einbinden. Updates laufen über neue Versionen dieses Repositories und einen neuen Build der jeweiligen Integration.

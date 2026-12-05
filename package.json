@@ -13,7 +13,8 @@
     "dev": "tsc -b && vite apps/studio",
     "build": "tsc -b && vite build apps/studio",
     "check": "tsc -b",
-    "test": "tsc -b && node --test"
+    "test": "tsc -b && node --test tests/*.test.mjs",
+    "serve": "node apps/host/server.mjs"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
