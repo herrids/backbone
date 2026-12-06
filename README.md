@@ -72,6 +72,7 @@ Mit isoliertem PostgreSQL können die Integrationstests des Shop-Dienstes ausgef
 ## Paketgrenzen
 
 - `@site-backbone/core` enthält die Design-Tokens und Schnittstellen zur Aktivierung von Modulen.
+- `@site-backbone/editor` enthält die Änderungshistorie und die Reihenfolge für asynchrone Schreibvorgänge. Studio und Beyond the Pose verwenden das Paket mit ihren jeweiligen Seitenkomponenten und Speichern.
 - `@site-backbone/builder` enthält das validierte Projektmodell, den HTML-Renderer, das Katalog-Frontend und den Beyond-the-Pose-Importer. Der Renderer läuft sowohl im Studio als auch im Node-Host.
 - `@site-backbone/shop` definiert die generische Katalogschnittstelle. Die transaktionale Commerce-Implementierung liegt in `integrations/commerce`.
 

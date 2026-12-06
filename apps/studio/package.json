@@ -5,6 +5,7 @@
   "dependencies": {
     "@site-backbone/builder": "^0.2.0",
     "@site-backbone/core": "0.1.0",
+    "@site-backbone/editor": "0.1.0",
     "@site-backbone/shop": "0.1.0",
     "fflate": "^0.8.3",
     "lucide-react": "^1.88.0",

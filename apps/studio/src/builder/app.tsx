@@ -9,6 +9,7 @@ import {
   blockLabels, blockOf, importBeyond, isShopBlock, pageOf, readProject, safeOrigin, siteOf, slugOf,
 } from "@site-backbone/builder";
 import type { Block, BlockType, Media, Page, Project, Site } from "@site-backbone/builder";
+import { createEditHistory, createWriteQueue } from "@site-backbone/editor";
 import { starterProject } from "./examples";
 import { hosted, loadProject, persistProject } from "./storage";
 import { exportSite, readMedia, saveProject } from "./files";
@@ -29,10 +30,10 @@ function useProject() {
   const [saveState, setSaveState] = useState("Bereit");
   const current = useRef(project);
   const revision = useRef(0);
-  const queue = useRef(Promise.resolve());
+  const [enqueue] = useState(createWriteQueue);
   const blocked = useRef(false);
   const sequence = useRef(0);
-  const history = useRef({ past: [] as Project[], future: [] as Project[], key: "", time: 0 });
+  const [history] = useState(() => createEditHistory<Project>(60));
 
   useEffect(() => {
     let active = true;
@@ -55,7 +56,7 @@ function useProject() {
     if (blocked.current) return;
     const generation = ++sequence.current;
     setSaveState("Speichert …");
-    queue.current = queue.current.then(async () => {
+    void enqueue(async () => {
       if (blocked.current) return;
       revision.current = await persistProject(next, revision.current);
       if (generation === sequence.current) setSaveState(hosted ? "Auf Server gespeichert" : "Lokal gespeichert");
@@ -67,23 +68,13 @@ function useProject() {
 
   function update(change: Change, key = "") {
     const next = change(current.current);
-    const stack = history.current;
-    const time = Date.now();
-    if (!(key && key === stack.key && time - stack.time < 900)) {
-      stack.past = [...stack.past.slice(-59), current.current];
-    }
-    stack.future = [];
-    stack.key = key;
-    stack.time = time;
+    history.record(current.current, key);
     apply(next);
   }
 
   function step(direction: "past" | "future") {
-    const stack = history.current;
-    const item = stack[direction].pop();
+    const item = direction === "past" ? history.undo(current.current) : history.redo(current.current);
     if (!item) return;
-    stack[direction === "past" ? "future" : "past"].push(current.current);
-    stack.key = "";
     apply({ ...item, published: current.current.published });
   }
 
@@ -94,7 +85,7 @@ function useProject() {
   }
 
   return { project, update, publish, ready, saveState, current, step,
-    canUndo: Boolean(history.current.past.length), canRedo: Boolean(history.current.future.length) };
+    canUndo: history.canUndo, canRedo: history.canRedo };
 }
 
 export function App() {
